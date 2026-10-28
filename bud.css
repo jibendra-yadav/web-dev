@@ -1,0 +1,73 @@
+* {
+  padding: 0;
+  margin: 0;
+}
+
+div {
+  color: rgb(48, 234, 247);
+}
+hr {
+  color: black;
+}
+
+#Outer {
+  font-size: 25;
+  line-height: 25px;
+}
+
+#Inner {
+  font-size: 10;
+  line-height: 10px;
+}
+div {
+  nav {
+    background-color: black;
+    line-height: 60px;
+
+    a {
+      margin-right: 200px;
+      color: white;
+    }
+
+    button {
+      background-color: orangered;
+    }
+  }
+}
+#box1 {
+  color: black;
+  height: 100px;
+  width: 50px;
+  background-color: skyblue;
+  position: sticky;
+  top: 0px;
+  left: 20px;
+  text-align: Center;
+}
+
+body {
+  /* background-image: url("https://thumbs.dreamstime.com/b/copy-space-sea-view-street-along-mountain-against-cloudy-sky-background-coast-beautiful-scenic-coastal-landscape-252475733.jpg?w=992"); */
+  background-size: cover;
+}
+
+#loader {
+  color: black;
+  border: 5px solid rgb(32, 193, 214);
+  border-top: 5px solid black;
+  border-radius: 50%;
+  height: 100px;
+  width: 100px;
+  
+  animation: loaderspin 1s ease-in-out 0s infinite normal;
+
+}
+
+@keyframes loaderspin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
