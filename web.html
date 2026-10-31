@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blox Hub | Fruit Values, Stock & Tier List</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            card: '#1e293b',
+                            accent: '#a855f7',
+                            highlight: '#ec4899'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glow { box-shadow: 0 0 15px rgba(168, 85, 247, 0.4); }
+        .tab-btn.active { border-bottom: 3px solid #a855f7; color: #a855f7; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header Navigation -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid me-2 fa-dragon text-2xl text-purple-500"></i>
+                <span class="text-xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">BLOX HUB</span>
+            </div>
+            <nav class="flex space-x-6 text-sm font-medium">
+                <button onclick="switchTab('calc')" id="nav-calc" class="tab-btn active py-2">Trade Calculator</button>
+                <button onclick="switchTab('stock')" id="nav-stock" class="tab-btn py-2">Fruit Stock</button>
+                <button onclick="switchTab('tier')" id="nav-tier" class="tab-btn py-2">Tier List</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+
+        <!-- TAB 1: TRADE CALCULATOR -->
+        <section id="tab-calc" class="block space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h1 class="text-3xl font-extrabold text-white mb-2">Trade Value Calculator</h1>
+                <p class="text-slate-400 text-sm">Select fruits for both sides to calculate value equality and trade fairness.</p>
+            </div>
+
+            <!-- Value Comparison Meter -->
+            <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700 text-center max-w-md mx-auto">
+                <span class="text-xs uppercase tracking-wider text-slate-400">Trade Verdict</span>
+                <div id="trade-status" class="text-2xl font-bold mt-1 text-slate-300">Add Fruits to Compare</div>
+                <div class="flex justify-between mt-3 text-xs font-semibold px-2">
+                    <span>Your Total: <span id="your-total" class="text-purple-400">0</span></span>
+                    <span>Their Total: <span id="their-total" class="text-pink-400">0</span></span>
+                </div>
+            </div>
+
+            <!-- Two Column Trade Grid -->
+            <div class="grid md:grid-cols-2 gap-6">
+                <!-- Side A: You -->
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
+                    <h2 class="font-bold text-purple-400 mb-3 flex items-center"><i class="fa-solid fa-user me-2"></i> Your Offer</h2>
+                    <div id="your-slots" class="grid grid-cols-2 gap-3 mb-4 min-h-[140px] bg-slate-900/50 p-3 rounded-lg border border-dashed border-slate-700">
+                        <span class="col-span-2 text-slate-500 text-sm text-center my-auto">Select fruits from list below</span>
+                    </div>
+                </div>
+
+                <!-- Side B: Them -->
+                <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
+                    <h2 class="font-bold text-pink-400 mb-3 flex items-center"><i class="fa-solid fa-user-group me-2"></i> Their Offer</h2>
+                    <div id="their-slots" class="grid grid-cols-2 gap-3 mb-4 min-h-[140px] bg-slate-900/50 p-3 rounded-lg border border-dashed border-slate-700">
+                        <span class="col-span-2 text-slate-500 text-sm text-center my-auto">Select fruits from list below</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fruit Selector List -->
+            <div class="bg-slate-800 border border-slate-700 rounded-xl p-5">
+                <h3 class="text-sm font-semibold text-slate-300 mb-3">Click to add fruit:</h3>
+                <div id="fruit-selector" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                    <!-- Dynamic HTML populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: FRUIT STOCK -->
+        <section id="tab-stock" class="hidden space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h1 class="text-3xl font-extrabold text-white mb-2">Blox Fruits Dealer Stock</h1>
+                <p class="text-slate-400 text-sm">Dealer stock resets every 4 hours. Current items available in-game:</p>
+            </div>
+
+            <div id="stock-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Stock rendered via JS -->
+            </div>
+        </section>
+
+        <!-- TAB 3: TIER LIST -->
+        <section id="tab-tier" class="hidden space-y-6">
+            <div class="text-center max-w-xl mx-auto">
+                <h1 class="text-3xl font-extrabold text-white mb-2">PvP & Grinding Tier List</h1>
+                <p class="text-slate-400 text-sm">Current Meta ranking based on overall damage, mobility, and combo potential.</p>
+            </div>
+
+            <div class="space-y-3">
+                <!-- S Tier -->
+                <div class="flex rounded-lg overflow-hidden border border-slate-700">
+                    <div class="bg-red-600 text-white font-black w-20 flex items-center justify-center text-2xl">S</div>
+                    <div class="bg-slate-800 p-4 flex-grow flex flex-wrap gap-2 items-center" id="tier-s"></div>
+                </div>
+                <!-- A Tier -->
+                <div class="flex rounded-lg overflow-hidden border border-slate-700">
+                    <div class="bg-orange-500 text-white font-black w-20 flex items-center justify-center text-2xl">A</div>
+                    <div class="bg-slate-800 p-4 flex-grow flex flex-wrap gap-2 items-center" id="tier-a"></div>
+                </div>
+                <!-- B Tier -->
+                <div class="flex rounded-lg overflow-hidden border border-slate-700">
+                    <div class="bg-yellow-500 text-white font-black w-20 flex items-center justify-center text-2xl">B</div>
+                    <div class="bg-slate-800 p-4 flex-grow flex flex-wrap gap-2 items-center" id="tier-b"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>Blox Hub is an unofficial companion app. Blox Fruits is a trademark of Gamer Robot Inc.</p>
+    </footer>
+
+    <!-- App JavaScript Logic -->
+    <script>
+        // Database of Blox Fruits
+        const fruits = [
+            { id: 'kitsune', name: 'Kitsune', value: 8000000, rarity: 'Mythical', tier: 'S', inStock: true },
+            { id: 'dragon', name: 'Dragon', value: 15000000, rarity: 'Mythical', tier: 'S', inStock: false },
+            { id: 'leopard', name: 'Leopard', value: 5000000, rarity: 'Mythical', tier: 'S', inStock: true },
+            { id: 'dough', name: 'Dough', value: 2800000, rarity: 'Mythical', tier: 'S', inStock: false },
+            { id: 'portal', name: 'Portal', value: 1900000, rarity: 'Legendary', tier: 'A', inStock: true },
+            { id: 'buddha', name: 'Buddha', value: 1200000, rarity: 'Legendary', tier: 'A', inStock: true },
+            { id: 'magma', name: 'Magma', value: 96000, rarity: 'Rare', tier: 'B', inStock: true },
+            { id: 'ice', name: 'Ice', value: 350000, rarity: 'Uncommon', tier: 'B', inStock: true }
+        ];
+
+        let yourTrade = [];
+        let theirTrade = [];
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            ['calc', 'stock', 'tier'].forEach(tab => {
+                document.getElementById(`tab-${tab}`).classList.add('hidden');
+                document.getElementById(`nav-${tab}`).classList.remove('active');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            document.getElementById(`nav-${tabId}`).classList.add('active');
+        }
+
+        // Render Fruit Selector
+        function initSelector() {
+            const container = document.getElementById('fruit-selector');
+            container.innerHTML = fruits.map(f => `
+                <div class="bg-slate-900 border border-slate-700 p-2.5 rounded-lg text-center hover:border-purple-500 cursor-pointer transition"
+                     onclick="addFruit('${f.id}')">
+                    <div class="font-bold text-sm text-slate-200">${f.name}</div>
+                    <div class="text-xs text-purple-400 font-semibold mt-1">$${(f.value/1000000).toFixed(1)}M</div>
+                </div>
+            `).join('');
+        }
+
+        // Trade Calculator Logic
+        let currentTarget = 'your'; // toggle targeting 'your' or 'their' slots
+        function addFruit(id) {
+            const fruit = fruits.find(f => f.id === id);
+            if(yourTrade.length <= theirTrade.length && yourTrade.length < 4) {
+                yourTrade.push(fruit);
+            } else if (theirTrade.length < 4) {
+                theirTrade.push(fruit);
+            }
+            updateTradeUI();
+        }
+
+        function removeFruit(side, index) {
+            if(side === 'your') yourTrade.splice(index, 1);
+            else theirTrade.splice(index, 1);
+            updateTradeUI();
+        }
+
+        function updateTradeUI() {
+            const renderSlots = (items, side) => {
+                if(items.length === 0) return '<span class="col-span-2 text-slate-500 text-sm text-center my-auto">Select fruits from list below</span>';
+                return items.map((f, i) => `
+                    <div class="bg-slate-800 border border-slate-600 p-2 rounded flex justify-between items-center text-xs">
+                        <div>
+                            <div class="font-bold">${f.name}</div>
+                            <div class="text-slate-400">$${(f.value/1000000).toFixed(1)}M</div>
+                        </div>
+                        <button onclick="removeFruit('${side}', ${i})" class="text-red-400 hover:text-red-300 font-bold px-1">✕</button>
+                    </div>
+                `).join('');
+            };
+
+            document.getElementById('your-slots').innerHTML = renderSlots(yourTrade, 'your');
+            document.getElementById('their-slots').innerHTML = renderSlots(theirTrade, 'their');
+
+            const yourSum = yourTrade.reduce((a, b) => a + b.value, 0);
+            const theirSum = theirTrade.reduce((a, b) => a + b.value, 0);
+
+            document.getElementById('your-total').innerText = `$${(yourSum/1000000).toFixed(2)}M`;
+            document.getElementById('their-total').innerText = `$${(theirSum/1000000).toFixed(2)}M`;
+
+            const statusEl = document.getElementById('trade-status');
+            if(yourSum === 0 && theirSum === 0) {
+                statusEl.innerText = "Add Fruits to Compare";
+                statusEl.className = "text-2xl font-bold mt-1 text-slate-300";
+            } else {
+                const diff = Math.abs(yourSum - theirSum);
+                const maxVal = Math.max(yourSum, theirSum);
+                const percentDiff = maxVal > 0 ? (diff / maxVal) * 100 : 0;
+
+                if(percentDiff <= 10) {
+                    statusEl.innerText = "FAIR TRADE";
+                    statusEl.className = "text-2xl font-bold mt-1 text-green-400";
+                } else if(yourSum > theirSum) {
+                    statusEl.innerText = "LOSE (Overpaying)";
+                    statusEl.className = "text-2xl font-bold mt-1 text-red-400";
+                } else {
+                    statusEl.innerText = "WIN (Profitable)";
+                    statusEl.className = "text-2xl font-bold mt-1 text-purple-400";
+                }
+            }
+        }
+
+        // Render Stock
+        function initStock() {
+            const container = document.getElementById('stock-container');
+            container.innerHTML = fruits.map(f => `
+                <div class="bg-slate-800 border ${f.inStock ? 'border-green-500/50' : 'border-slate-700'} p-4 rounded-xl flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-white">${f.name}</div>
+                        <div class="text-xs text-slate-400">${f.rarity}</div>
+                        <div class="text-sm font-semibold text-purple-400 mt-1">$${f.value.toLocaleString()}</div>
+                    </div>
+                    <div>
+                        ${f.inStock 
+                            ? '<span class="bg-green-500/20 text-green-400 text-xs px-2.5 py-1 rounded-full font-bold">IN STOCK</span>' 
+                            : '<span class="bg-slate-700 text-slate-400 text-xs px-2.5 py-1 rounded-full font-bold">OUT</span>'}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Tier List
+        function initTier() {
+            ['S', 'A', 'B'].forEach(tier => {
+                const tierContainer = document.getElementById(`tier-${tier.toLowerCase()}`);
+                const tierFruits = fruits.filter(f => f.tier === tier);
+                tierContainer.innerHTML = tierFruits.map(f => `
+                    <span class="bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-200">
+                        ${f.name}
+                    </span>
+                `).join('');
+            });
+        }
+
+        // App Initialization
+        initSelector();
+        initStock();
+        initTier();
+    </script>
+</body>
+</html>
