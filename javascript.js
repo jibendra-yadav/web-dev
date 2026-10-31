@@ -1,11 +1,19 @@
-gameNum = 69;
-userNum = prompt("Guess the Number 1-100");
-while (userNum != gameNum){
-    userNum = prompt("Thats a Wrong Guess, Do it again!");
+// let fullName= prompt("Enter Your Full Name: ");
+// let nameLen = fullName.length;
+// let username= "@" + fullName + nameLen;
+// console.log("Your Username is:", username);  
 
-}
 
-console.log("Congratulation You Won!!!");
+
+
+// gameNum = 69;
+// userNum = prompt("Guess the Number 1-100");
+// while (userNum != gameNum){
+//     userNum = prompt("Thats a Wrong Guess, Do it again!");
+
+// }
+
+// console.log("Congratulation You Won!!!");
 
 
 // let num= prompt("Enter the Number");
@@ -31,3 +39,12 @@ console.log("Congratulation You Won!!!");
 //   subscribers: 4972,
 //   Bio: "Wsp",
 // };
+
+
+let marks = [23, 25, 75, 68, 27, 37]
+let sum = 0;
+for (let mark of marks){
+sum += mark;
+}
+let avg = sum/marks.length;
+console.log(`The Average Mark is ${avg}`);
