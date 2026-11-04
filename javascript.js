@@ -1,10 +1,7 @@
 // let fullName= prompt("Enter Your Full Name: ");
 // let nameLen = fullName.length;
 // let username= "@" + fullName + nameLen;
-// console.log("Your Username is:", username);  
-
-
-
+// console.log("Your Username is:", username);
 
 // gameNum = 69;
 // userNum = prompt("Guess the Number 1-100");
@@ -14,7 +11,6 @@
 // }
 
 // console.log("Congratulation You Won!!!");
-
 
 // let num= prompt("Enter the Number");
 // if (num % 5 == 0 ){
@@ -40,11 +36,78 @@
 //   Bio: "Wsp",
 // };
 
+// let marks = [23, 25, 75, 68, 27, 37]
+// let sum = 0;
+// for (let mark of marks){
+// sum += mark;
+// }
+// let avg = sum/marks.length;
+// console.log(`The Average Mark is ${avg}`);
 
-let marks = [23, 25, 75, 68, 27, 37]
-let sum = 0;
-for (let mark of marks){
-sum += mark;
+// function vowelCount(str) {
+//   let count = 0;
+//   for (const char of str) {
+//     if (
+//       char === "a" ||
+//       char === "e" ||
+//       char === "i" ||
+//       char === "o" ||
+//       char === "u"
+//     ) {
+//       count++;
+//     }
+//   }
+//   console.log(count);
+// }
+
+// const countVow = (str) => {
+//   let count = 0;
+//   for (const char of str) {
+//     if (
+//       char === "a" ||
+//       char === "e" ||
+//       char === "i" ||
+//       char === "o" ||
+//       char === "u"
+//     ) {
+//       count++;
+//     }
+//   }
+//   console.log(count);
+// };
+
+// //sq of number
+
+// let num = [12,412, 16, 124]
+
+// num.forEach((num) => {
+//   console.log(num*num);
+// });
+
+// filter marks above 90
+
+// let marks = [50, 40, 61, 95, 97, 99]
+// let highMarks = marks.filter ((val) => {
+//   return val >= 90;
+
+// }
+// )
+
+// for array up to user's input
+
+n = prompt("Enter the Number: ");
+let arr = [];
+for (let i = 1; i <= n; i++) {
+  arr[i - 1] = i;
 }
-let avg = sum/marks.length;
-console.log(`The Average Mark is ${avg}`);
+console.log(arr);
+
+const sum = arr.reduce((prev, curr) => {
+  return prev + curr;
+});
+console.log(sum);
+
+const product = arr.reduce((res, inp) => {
+  return res * inp;S
+});
+console.log(product);
