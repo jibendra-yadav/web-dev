@@ -95,23 +95,26 @@
 
 // for array up to user's input
 
-n = prompt("Enter the Number: ");
-let arr = [];
-for (let i = 1; i <= n; i++) {
-  arr[i - 1] = i;
-}
-console.log(arr);
+// n = prompt("Enter the Number: ");
+// let arr = [];
+// for (let i = 1; i <= n; i++) {
+//   arr[i - 1] = i;
+// }
+// console.log(arr);
 
-const sum = arr.reduce((prev, curr) => {
-  return prev + curr;
-});
-console.log(sum);
+// const sum = arr.reduce((prev, curr) => {
+//   return prev + curr;
+// });
+// console.log(sum);
 
-const product = arr.reduce((res, inp) => {
-  return res * inp;
-});
-console.log(product);
+// const product = arr.reduce((res, inp) => {
+//   return res * inp;
+// });
+// console.log(product);
 
 
-console.log("BloxFruitsValue");
-let= array = prompt("Input the Result of the Survey");
+// console.log("BloxFruitsValue");
+// // let= array = prompt("Input the Result of the Survey");
+
+// let y = Symbol("Hello!");
+// console.log(y);
