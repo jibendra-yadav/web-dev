@@ -108,6 +108,10 @@ const sum = arr.reduce((prev, curr) => {
 console.log(sum);
 
 const product = arr.reduce((res, inp) => {
-  return res * inp;S
+  return res * inp;
 });
 console.log(product);
+
+
+console.log("BloxFruitsValue");
+let= array = prompt("Input the Result of the Survey");
