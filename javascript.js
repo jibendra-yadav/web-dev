@@ -121,9 +121,15 @@
 // const arrs = prompt("Enter the Name of The Subject: ");
 // from now on we should have any other doubt in the mind then we shouldnt excpect it to the leauge
 
-let newBtn = document.createElement("button");
-newBtn.innerText = "Click Me";
-newBtn.style.backgroundColor = "red";
-newBtn.style.color = "white";
+// let newBtn = document.createElement("button");
+// newBtn.innerText = "Click Me";
+// newBtn.style.backgroundColor = "red";
+// newBtn.style.color = "white";
 
-document.querySelector("body").prepend(newBtn);
+// document.querySelector("body").prepend(newBtn);
+
+// let paara = document.querySelector(".Paara");
+// let newPaara = document.createAttribute("p");
+// newPaara.style.color = "blue";
+
+// paara.classList.add("newPaara");
