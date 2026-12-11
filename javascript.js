@@ -133,3 +133,19 @@
 // newPaara.style.color = "blue";
 
 // paara.classList.add("newPaara");
+
+let modebtn = document.querySelector("#mode");
+let body = document.querySelector("body");
+let Currmode = "light";
+
+modebtn.addEventListener("click", () => {
+  if (Currmode === "light") {
+    Currmode = "dark";
+    body.classList.add("dark");
+    // body.classList.remove("light");
+  } else {
+    Currmode = "light";
+    // body.classList.add("light");
+    body.classList.remove("dark");
+  }
+});
