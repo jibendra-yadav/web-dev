@@ -39,10 +39,44 @@ body {
 
 #reset {
   padding: 1rem;
-  font-size: 1, 5rem;
+  font-size: 1rem;
   color: white;
   background-color: #003052;
   border-radius: 1rem;
   box-shadow: rgb(0, 0, 0, 0.3);
   /* border:none; */
+}
+
+#newgame {
+  padding: 1rem;
+  font-size: 0.8rem;
+  color: white;
+  background-color: #e59500;
+  border-radius: 1rem;
+  box-shadow: rgb(0, 0, 0, 0.3);
+  height: 5vmin;
+
+  display: inline-flex; /* or flex */
+  align-items: center; /* centers UP and DOWN */
+  justify-content: center; /* centers LEFT and RIGHT */
+
+  /* height: 1rem;
+  align-content: center;
+  justify-content: center; */
+}
+
+#msg {
+  font-size: 8vmin;
+  color: #5aa811;
+  -webkit-text-stroke: 2px black;
+  paint-order: stroke fill;
+  text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); /* x-offset, y-offset, blur, color */
+}
+
+.msgContainer{
+    height:20 vmin;
+}
+
+.hide{
+    display: none;
 }

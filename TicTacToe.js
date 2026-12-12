@@ -1,6 +1,8 @@
 let boxes = document.querySelectorAll(".box");
 let resetbtn = document.querySelector("#reset");
-
+let newgame = document.querySelector("#newgame");
+let msg = document.querySelector("#msg");
+let msgContainer = document.querySelector(".msgContainer");
 let turnX = true;
 
 const winningPatterns = [
