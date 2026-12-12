@@ -4,6 +4,8 @@ let newgame = document.querySelector("#newgame");
 let msg = document.querySelector("#msg");
 let msgContainer = document.querySelector(".msgContainer");
 let turnX = true;
+let count = 0;
+// turnX.classList.add("Xred");
 
 const winningPatterns = [
   // Horizontal (Rows)
@@ -28,16 +30,32 @@ boxes.forEach((box) => {
       box.innerText = "X";
       turnX = false;
     } else {
+      // turnX.classList.remove("Xred");
       box.innerText = "O";
       turnX = true;
     }
     box.disabled = true;
-    checkWinner();
+    count++;
+
+    let isWinner = checkWinner();
+    if (count === 9 && !isWinner) {
+      gameDraw();
+    }
   });
 });
 
+const showDraw = () => {
+  msg.innerText = "Game is Draw";
+  msgContainer.classList.remove("hide");
+  disableboxes();
+};
+
+const gameDraw = () => {
+  showDraw();
+};
 const resetgame = () => {
   turnX = true;
+  count = 0;
   enableBoxes();
   msgContainer.classList.add("hide");
 };
@@ -70,9 +88,11 @@ const checkWinner = () => {
       if (pos1val === pos2val && pos2val === pos3val) {
         console.log("winner", pos1val);
         showWinner(pos1val);
+        return true;
       }
     }
   }
+  return false;
 };
 
 newgame.addEventListener("click", resetgame);
