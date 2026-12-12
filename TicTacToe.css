@@ -4,7 +4,7 @@
 }
 
 body {
-  background-color: #8edce6;
+  background-color: #73b3bb;
   text-align: center;
 }
 
@@ -32,12 +32,16 @@ body {
   border-radius: 1rem;
   border: none;
   box-shadow: 0 0 1rem rgba(0, 0, 0, 0.4);
-  color: #476A6F;
+  color: #3f5e63;
   font-size: 10vmin;
 }
 
 #reset {
-  background-color: #7eb09b;
-  border-radius: 0.5rem;
+  padding: 1rem;
+  font-size: 1, 5rem;
+  color: white;
+  background-color: #003052;
+  border-radius: 1rem;
   box-shadow: rgb(0, 0, 0, 0.3);
+  /* border:none; */
 }
