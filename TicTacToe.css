@@ -48,6 +48,8 @@ body {
 }
 
 #newgame {
+  margin-top: 0.5rem;
+  margin-bottom: 1rem;
   padding: 1rem;
   font-size: 0.8rem;
   color: white;
@@ -67,16 +69,23 @@ body {
 
 #msg {
   font-size: 8vmin;
-  color: #5aa811;
+  color: #e59500;
   -webkit-text-stroke: 2px black;
   paint-order: stroke fill;
   text-shadow: 0 4px 10px rgba(0, 0, 0, 0.45); /* x-offset, y-offset, blur, color */
 }
 
-.msgContainer{
-    height:20 vmin;
+.msgContainer {
+  height: 20 vmin;
+  margin: 2 rem;
 }
 
-.hide{
-    display: none;
+.hide {
+  display: none;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid black; /* clean solid black line */
+  margin: 0.75rem auto;
 }

@@ -36,6 +36,30 @@ boxes.forEach((box) => {
   });
 });
 
+const resetgame = () => {
+  turnX = true;
+  enableBoxes();
+  msgContainer.classList.add("hide");
+};
+
+const disableboxes = () => {
+  for (let box of boxes) {
+    box.disabled = true;
+  }
+};
+
+const enableBoxes = () => {
+  for (let box of boxes) {
+    box.disabled = false;
+    box.innerText = "";
+  }
+};
+const showWinner = (winner) => {
+  msg.innerText = `Congratulation, The Winner is ${winner}`;
+  msgContainer.classList.remove("hide");
+  disableboxes();
+};
+
 const checkWinner = () => {
   for (pattern of winningPatterns) {
     let pos1val = boxes[pattern[0]].innerText;
@@ -43,8 +67,13 @@ const checkWinner = () => {
     let pos3val = boxes[pattern[2]].innerText;
 
     if (pos1val != "" && pos2val != "" && pos3val != "") {
-      if (pos1val === pos2val && pos2val === pos3val)
+      if (pos1val === pos2val && pos2val === pos3val) {
         console.log("winner", pos1val);
+        showWinner(pos1val);
+      }
     }
   }
 };
+
+newgame.addEventListener("click", resetgame);
+resetbtn.addEventListener("click", resetgame);
