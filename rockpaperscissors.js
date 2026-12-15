@@ -1,8 +1,9 @@
 let userScore = 0;
 let botScore = 0;
 let gameCount = 0;
-const msg1 = document.querySelector("#msg1");
 
+const msg1 = document.querySelector("#msg1");
+const gameCountPara = document.querySelector("#gameCount");
 const choices = document.querySelectorAll(".choice");
 const userScorePara = document.querySelector("#user-score");
 const botScorePara = document.querySelector("#bot-score");
@@ -34,12 +35,14 @@ showWinner = (userWin, userChoice, botChoice) => {
     msg1.style.backgroundColor = "red";
   }
 };
+
 const playgame = (userChoice) => {
   console.log("User Choice is: ", userChoice);
 
   const botChoice = genBotChoice();
   console.log("Bot Choice is: ", botChoice);
-
+  gameCount++;
+  gameCountPara.innerText = `Game: ${gameCount}`;
   if (userChoice === botChoice) {
     drawGame();
   } else {
