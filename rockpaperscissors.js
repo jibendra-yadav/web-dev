@@ -3,6 +3,8 @@ let botScore = 0;
 const msg1 = document.querySelector("#msg1");
 
 const choices = document.querySelectorAll(".choice");
+const userScorePara = document.querySelector("#user-score");
+const botScorePara = document.querySelector("#bot-score");
 
 const genBotChoice = () => {
   const options = ["rock", "paper", "scissor"];
@@ -16,14 +18,18 @@ const drawGame = () => {
   msg1.style.backgroundColor = "#07313f";
 };
 
-showWinner = (userWin) => {
+showWinner = (userWin, userChoice, botChoice) => {
   if (userWin) {
+    userScore++;
+    userScorePara.innerText = userScore;
     console.log("You Win!");
-    msg1.innerText = "You Win!";
+    msg1.innerText = `You Win! Your ${userChoice} beats ${botChoice}`;
     msg1.style.backgroundColor = "green";
   } else {
+    botScore++;
+    botScorePara.innerText = botScore;
     console.log("You Lose!");
-    msg1.innerText = "You Lose";
+    msg1.innerText = `You Lose, ${botChoice} beats Your ${userChoice}`;
     msg1.style.backgroundColor = "red";
   }
 };
@@ -44,7 +50,7 @@ const playgame = (userChoice) => {
     } else {
       userWin = botChoice === "rock" ? false : true;
     }
-    showWinner(userWin);
+    showWinner(userWin, userChoice, botChoice);
   }
 };
 
