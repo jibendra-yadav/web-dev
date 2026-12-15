@@ -9,11 +9,23 @@ const genBotChoice = () => {
   return options[randIdx];
 };
 
+const drawGame = () => {
+  console.log("The Game is Draw!");
+};
 const playgame = (userChoice) => {
   console.log("User Choice is: ", userChoice);
 
   const botChoice = genBotChoice();
   console.log("Bot Choice is: ", botChoice);
 
-  
+  if (userChoice === botChoice) {
+    drawGame();
+  }
 };
+
+choices.forEach((choice) => {
+  choice.addEventListener("click", () => {
+    const userChoice = choice.getAttribute("id");
+    playgame(userChoice);
+  });
+});
