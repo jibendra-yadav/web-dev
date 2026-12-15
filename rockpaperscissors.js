@@ -1,5 +1,6 @@
 let userScore = 0;
 let botScore = 0;
+let gameCount = 0;
 const msg1 = document.querySelector("#msg1");
 
 const choices = document.querySelectorAll(".choice");
