@@ -70,6 +70,7 @@ body {
 .box:hover {
   cursor: pointer;
 }
+
 #msg {
   font-size: 8vmin;
   color: #e59500;
